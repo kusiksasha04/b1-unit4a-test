@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phones and manners. Тест до Unit 4A</title>
+<meta name="description" content="Інтерактивний тест до Unit 4A: phone language, have to / must / should, silent consonants, manners.">
+<meta name="theme-color" content="#0b3f47">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 4h24v18H14l-7 7v-7H4z' fill='%230f4c55'/%3E%3Cpath d='M10 10h12v2.5H10zM10 15h8v2.5h-8z' fill='%23f3c348'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* Англійський текст набрано шрифтом Literata, український - Golos Text */
+:root {
+  --bg: #f1f5f6;
+  --sheet: #ffffff;
+  --ink: #14272b;
+  --mute: #52676b;
+  --line: #d0dbdd;
+  --field: #7f9599;
+  --petrol: #0f4c55;
+  --on-petrol: #ffffff;
+  --soft: #dfebed;
+  --mustard: #f3c348;
+  --hero: #0b3f47;
+  --ok: #1a6f43;
+  --ok-soft: #e0f1e7;
+  --bad: #ad2d1d;
+  --bad-soft: #fbe8e5;
+  --en: "Literata", Georgia, "Times New Roman", serif;
+  --ui: "Golos Text", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1c1f;
+    --sheet: #15282c;
+    --ink: #e5eeef;
+    --mute: #a0b4b7;
+    --line: #2c4449;
+    --field: #6d8589;
+    --petrol: #86cbd4;
+    --on-petrol: #0a2226;
+    --soft: #20393e;
+    --hero: #0a343b;
+    --ok: #7fd3a3;
+    --ok-soft: #17382a;
+    --bad: #ff9f90;
+    --bad-soft: #44231f;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 1rem/1.55 var(--ui);
+}
+h1, h2, h3, p, ul, ol, fieldset { margin: 0; padding: 0; }
+fieldset { border: 0; min-width: 0; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+.en { font-family: var(--en); }
+.wrap { width: 100%; max-width: 44rem; margin: 0 auto; padding: 0 1.25rem; }
+:focus-visible { outline: 3px solid var(--mustard); outline-offset: 2px; }
+h1:focus, h2:focus, .msg:focus { outline: none; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Кнопки */
+.btn {
+  min-height: 2.75rem; padding: .55rem 1.15rem; border-radius: .5rem;
+  border: 1.5px solid var(--petrol); background: transparent; color: var(--petrol);
+  font-weight: 500; line-height: 1.25; text-align: center;
+}
+.btn:hover { background: var(--soft); }
+.btn.main { background: var(--petrol); color: var(--on-petrol); }
+.btn.main:hover { filter: brightness(1.12); }
+.btn.danger { background: var(--bad); border-color: var(--bad); color: var(--sheet); }
+.btn.danger:hover { filter: brightness(1.08); }
+.btn.text {
+  border-color: transparent; padding-inline: 0;
+  text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px;
+}
+.btn.text:hover { background: none; text-decoration-thickness: 2px; }
+
+/* Головна */
+@media (min-width: 40rem) { .chat br { display: none; } }
+.hero { background: var(--hero); color: #fff; padding: 2.5rem 0 2.75rem; }
+.chat { display: grid; gap: .75rem; margin-bottom: 2.25rem; }
+.chat p {
+  font-family: var(--en); font-size: clamp(1.6rem, 6.8vw, 2.5rem); line-height: 1.15;
+  letter-spacing: -.015em; padding: .5em .7em .55em; border-radius: 1.5rem; max-width: 88%;
+}
+.chat .in { background: #d7e8ea; color: #0b2d33; justify-self: start; border-bottom-left-radius: .2rem; }
+.chat .out { background: var(--mustard); color: #2b2003; justify-self: end; border-bottom-right-radius: .2rem; }
+.hero h1 { font: 600 1.35rem/1.3 var(--ui); margin-bottom: .5rem; }
+.hero .lead { color: #cfe0e2; max-width: 36rem; }
+.hero .btn.main { margin-top: 1.5rem; background: #fff; border-color: #fff; color: #0b3f47; padding-inline: 1.75rem; }
+.toc { list-style: none; background: var(--sheet); border-bottom: 1px solid var(--line); }
+.toc li + li { border-top: 1px solid var(--line); }
+.toc button {
+  width: 100%; background: none; border: 0; text-align: left; padding: 1.05rem 0;
+  display: grid; grid-template-columns: 1fr auto; gap: .1rem 1rem; align-items: center;
+}
+.toc button:hover .name { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.toc .name { font-family: var(--en); font-size: 1.2rem; font-weight: 600; line-height: 1.3; }
+.toc .sub { grid-column: 1; color: var(--mute); font-size: .94rem; }
+.toc .num { grid-column: 2; grid-row: 1 / span 2; color: var(--mute); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.toc .num.full { color: var(--ok); font-weight: 600; }
+.foot { padding: 1.5rem 0 3rem; color: var(--mute); font-size: .94rem; }
+.foot .btn { margin-top: .5rem; }
+
+/* Верхня панель */
+.bar { position: sticky; top: 0; z-index: 5; background: var(--hero); color: #fff; }
+.bar .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 3.1rem; }
+.bar button {
+  background: none; border: 0; color: #fff; padding: .6rem 0; font-weight: 500;
+  text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px;
+}
+.bar span { color: #cfe0e2; font-size: .94rem; font-variant-numeric: tabular-nums; }
+.track { display: flex; gap: 3px; height: 5px; background: var(--hero); }
+.track i { display: block; background: #2f666f; position: relative; }
+.track b { position: absolute; inset: 0 auto 0 0; background: var(--mustard); }
+
+/* Розділ */
+.head { padding-block: 2rem 1.5rem; }
+.head h1 { font: 600 clamp(1.75rem, 6vw, 2.4rem)/1.15 var(--en); letter-spacing: -.015em; }
+.head p { color: var(--mute); margin-top: .5rem; max-width: 36rem; }
+.sheet { background: var(--sheet); border-block: 1px solid var(--line); }
+.task { padding: 1.75rem 0 .25rem; }
+.task + .task, .q + .task { border-top: 1px solid var(--line); }
+.task h2 { font: 600 1.05rem/1.4 var(--ui); }
+.task p { color: var(--mute); }
+.read { font-family: var(--en); font-size: 1.08rem; line-height: 1.65; padding: 1.75rem 0; border-bottom: 1px solid var(--line); }
+.read h2 { font-size: 1.35rem; line-height: 1.25; margin-bottom: .75rem; }
+.read p + p { margin-top: .8rem; }
+
+.q { padding: 1.4rem 0 1.5rem; display: grid; grid-template-columns: 2.1rem minmax(0, 1fr); scroll-margin-top: 4rem; }
+.q + .q { border-top: 1px solid var(--line); }
+.q .n { color: var(--mute); font-weight: 500; font-variant-numeric: tabular-nums; line-height: 1.75rem; }
+.q.ok .n { color: var(--ok); font-weight: 600; }
+.q.bad .n, .q.shown .n { color: var(--bad); font-weight: 600; }
+.stem { font-family: var(--en); font-size: 1.15rem; line-height: 1.6; overflow-wrap: break-word; }
+.stem .from { display: block; color: var(--mute); }
+.stem u { text-decoration-color: var(--bad); text-decoration-thickness: 2px; text-underline-offset: .22em; }
+.stem .key { font-family: var(--ui); font-size: .94rem; color: var(--mute); white-space: nowrap; }
+.blank { display: inline-block; width: 3.2em; border-bottom: 2px solid var(--field); transform: translateY(-.15em); }
+
+.opts { display: grid; gap: .5rem; margin-top: .9rem; }
+.opt {
+  display: flex; gap: .75rem; align-items: flex-start; padding: .65rem .85rem;
+  border: 1.5px solid var(--line); border-radius: .5rem; cursor: pointer;
+  font-family: var(--en); font-size: 1.05rem; line-height: 1.45;
+}
+.opt:hover { border-color: var(--field); }
+.opt input { flex: none; width: 1.15rem; height: 1.15rem; margin: .18rem 0 0; accent-color: var(--petrol); }
+.opt:has(input:checked) { border-color: var(--petrol); background: var(--soft); }
+.opt:has(input:focus-visible) { outline: 3px solid var(--mustard); outline-offset: 2px; }
+.opt:has(input:disabled) { cursor: default; color: var(--mute); }
+.opt:has(input:disabled):hover { border-color: var(--line); }
+.opt.no, .opt.no:hover { border-color: transparent; background: var(--bad-soft); color: var(--mute); text-decoration: line-through; }
+.opts .opt.yes.yes, .opts .opt.yes.yes:hover { border-color: var(--ok); background: var(--ok-soft); color: var(--ink); }
+
+.gap {
+  width: 11ch; max-width: 100%; padding: .1rem .5rem; margin: .1rem .1rem; min-height: 2.4rem;
+  font-family: var(--en); font-size: 1.1rem; background: var(--bg);
+  border: 0; border-bottom: 2px solid var(--field); border-radius: .35rem .35rem 0 0;
+}
+.gap.l { width: 21ch; }
+.gap.s { width: 5ch; }
+.gap.no { border-color: var(--bad); background: var(--bad-soft); }
+.gap.yes { border-color: var(--ok); background: var(--ok-soft); opacity: 1; -webkit-text-fill-color: var(--ink); }
+
+.rows { display: grid; gap: .6rem; margin-top: .9rem; }
+.row { display: grid; grid-template-columns: minmax(8rem, 2fr) 5fr; gap: .25rem .9rem; align-items: center; }
+.row label { font-family: var(--en); font-size: 1.1rem; font-weight: 600; }
+.row select {
+  width: 100%; min-height: 2.75rem; padding: .4rem .6rem; font-family: var(--en); font-size: 1rem;
+  background: var(--sheet); border: 1.5px solid var(--field); border-radius: .5rem; text-overflow: ellipsis;
+}
+.row select.no { border-color: var(--bad); background: var(--bad-soft); }
+.row select.yes { border-color: var(--ok); background: var(--ok-soft); opacity: 1; }
+@media (max-width: 34rem) { .row { grid-template-columns: 1fr; } .rows { gap: 1rem; } }
+
+.words { display: grid; gap: .5rem; margin-top: .9rem; }
+.word { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; }
+.ltrs { display: inline-flex; border-bottom: 2px solid var(--line); }
+.ltr {
+  position: relative; background: none; border: 0; padding: 0; min-width: 2.15rem; min-height: 3.1rem;
+  font-family: var(--en); font-size: 1.95rem; line-height: 1; border-radius: .35rem;
+}
+.ltr.narrow { min-width: 1rem; }
+button.ltr:hover:not(:disabled) { background: var(--soft); }
+.ltr:disabled { color: inherit; cursor: default; }
+.ltr::after {
+  content: ""; position: absolute; left: 10%; right: 10%; top: 52%; height: 3px; border-radius: 2px;
+  background: var(--bad); transform: rotate(-24deg) scaleX(0); transform-origin: left; transition: transform .16s ease-out;
+}
+.ltr[aria-pressed="true"] { color: var(--field); }
+.ltr[aria-pressed="true"]::after { transform: rotate(-24deg) scaleX(1); }
+.word.yes .ltrs { border-color: var(--ok); }
+.word.no .ltrs { border-color: var(--bad); }
+.word .aft { display: inline-flex; align-items: center; gap: .9rem; }
+@media (max-width: 34rem) { .word .aft { flex-basis: 100%; min-height: 2.5rem; } .words { gap: .75rem; } }
+.word .tag { font-size: .94rem; font-weight: 500; }
+.word.yes .tag { color: var(--ok); }
+.word.no .tag { color: var(--bad); }
+.say { background: none; border: 0; min-height: 2.5rem; padding: 0; color: var(--petrol); font-size: .94rem; text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+
+.act { display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: center; margin-top: 1rem; }
+.msg { margin-top: .9rem; font-weight: 500; }
+.msg.good { color: var(--ok); }
+.msg.err { color: var(--bad); }
+.msg.note { color: var(--ink); }
+.bub { margin-top: .8rem; padding: .8rem 1rem .85rem; background: var(--soft); border-radius: 1rem 1rem 1rem .2rem; max-width: 36rem; }
+.bub + .bub { margin-top: .5rem; }
+.bub strong { font-weight: 600; }
+.bub .en { font-size: 1.04em; }
+.bub s { color: var(--bad); }
+
+.end { padding-block: 1.75rem 3.5rem; display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; }
+
+/* Підсумок */
+.score { padding: 1.5rem 0; }
+.split { display: flex; height: 1.25rem; border-radius: .35rem; overflow: hidden; background: var(--line); gap: 2px; }
+.split i { display: block; }
+.c1 { background: var(--ok); } .c2 { background: var(--mustard); } .c3 { background: var(--bad); } .c4 { background: var(--field); }
+.leg { list-style: none; margin-top: 1rem; display: grid; gap: .45rem; }
+.leg li { display: grid; grid-template-columns: 1rem 1fr auto; gap: .7rem; align-items: center; }
+.leg i { width: 1rem; height: 1rem; border-radius: .25rem; }
+.leg b, .tbl b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.block { padding: 1.5rem 0; border-top: 1px solid var(--line); }
+.block h2 { font: 600 1.1rem/1.4 var(--ui); margin-bottom: .5rem; }
+.tbl { list-style: none; }
+.tbl li { display: flex; justify-content: space-between; gap: 1rem; padding: .4rem 0; }
+.again { list-style: none; }
+.again button {
+  width: 100%; background: none; border: 0; text-align: left; padding: .6rem 0; display: block;
+  font-family: var(--en); line-height: 1.45;
+}
+.again button:hover { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.again small { display: block; font: 400 .9rem/1.4 var(--ui); color: var(--mute); }
+
+dialog {
+  border: 0; border-radius: .9rem; padding: 1.5rem; width: min(26rem, calc(100vw - 2.5rem));
+  background: var(--sheet); color: var(--ink);
+}
+dialog::backdrop { background: rgb(5 25 29 / .6); }
+dialog h2 { font: 600 1.2rem/1.35 var(--ui); }
+dialog p { margin-top: .5rem; color: var(--mute); }
+dialog div { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.25rem; }
+.warn { background: var(--bad-soft); color: var(--ink); padding: .7rem 0; }
+.warn[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { *, *::after { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="warn" id="warn" hidden><div class="wrap">Браузер не дозволяє зберігати дані, тому після оновлення сторінки відповіді зникнуть. Відкрийте тест у звичайному, не приватному вікні.</div></div>
+<div id="app"></div>
+<dialog id="dlg" aria-labelledby="dlgT"><h2 id="dlgT"></h2><p id="dlgP"></p>
+  <div><button class="btn danger" id="dlgY">Так, стерти</button><button class="btn" id="dlgN">Скасувати</button></div></dialog>
+<noscript><p style="padding:1.25rem">Для роботи тесту потрібно ввімкнути JavaScript.</p></noscript>
+
+<script>
+"use strict";
+/* ============================================================
+   ПИТАННЯ
+   Типи:
+     choice  - вибір варіанта. У o перший варіант ЗАВЖДИ правильний,
+               на сторінці порядок перемішується (fix: 1 лишає порядок,
+               тоді ok - номер правильного варіанта, рахуючи з 0).
+     gap     - вписати відповідь. {0}, {1} - місця для полів,
+               a - списки прийнятних відповідей (перша показується).
+     match   - пари [вираз, значення].
+     letters - [слово, номери німих літер з 0, транскрипція].
+   h - підказка, e - пояснення.
+   У h та e: *англійський текст*, ~помилковий варіант~, **важливе**.
+   ============================================================ */
+const BOTH = "Both are possible";
+const SECTIONS = [
+{ id: "phone", name: "Phone language", sub: "Лексика про телефонні розмови та повідомлення", items: [
+  { task: "Match the words with their meanings.", ua: "Виберіть значення для кожного виразу." },
+  { id: "p1", type: "match", pairs: [
+      ["dial", "enter a phone number"],
+      ["hang up", "end a phone call"],
+      ["go off", "suddenly start ringing"],
+      ["call back", "return somebody's call"],
+      ["put on hold", "make a caller wait on the line"],
+      ["be cut off", "lose the connection"]],
+    h: "Почніть із тих, у яких упевнені. Зверніть увагу, хто діє: *hang up* робить людина, *go off* робить сам телефон, а *be cut off* стається без вашого бажання.",
+    e: "Найчастіше плутають три вирази. *Hang up*: людина сама завершує дзвінок. *Be cut off*: зв'язок зник, ніхто цього не хотів. *Go off*: телефон або будильник раптом задзвонив, а не «вимкнувся»." },
+  { task: "Choose the correct option.", ua: "Виберіть правильний варіант." },
+  { id: "p2", type: "choice", s: "I've tried Nina three times this morning, but her line is always _.",
+    o: ["engaged", "hung up", "on message", "cut"],
+    h: "Ніна з кимось розмовляє, тож додзвонитися неможливо. В американській англійській сказали б *busy*.",
+    e: "*The line is engaged* означає «лінія зайнята». Це британський варіант, американський: *The line is busy*." },
+  { id: "p3", type: "choice", s: "Sorry, we were _. The train went into a tunnel. What were you saying?",
+    o: ["cut off", "hung up", "gone off", "put through"],
+    h: "Ніхто не завершував розмову спеціально: зв'язок зник через тунель.",
+    e: "*Be cut off* означає, що розмова обірвалася через зв'язок. *Hang up* не підходить, бо так кажуть, коли людина сама кладе слухавку." },
+  { id: "p4", type: "choice", s: "My alarm _ at five in the morning because I forgot to change it.",
+    o: ["went off", "went on", "hung up", "turned off"],
+    h: "Будильник задзвонив. Це дієслово з *go*, але частка не та, яку підказує логіка.",
+    e: "*Go off* про будильник чи телефон означає «задзвонити, спрацювати». Минулий час: *went off*. *Turn off* означає «вимкнути», тобто майже протилежне." },
+  { id: "p5", type: "choice", s: "I'm in a meeting now, but I'm free after four. Could you _?",
+    o: ["call back later", "hang up later", "go off later", "swipe later"],
+    h: "Людина просить зателефонувати ще раз, коли звільниться.",
+    e: "*Call back* означає «передзвонити». З додатком: *call me back*, *call her back*." },
+  { id: "p6", type: "choice", s: "Tom doesn't want a monthly contract, so he uses _.",
+    o: ["pay as you go", "pay on hold", "pay by voicemail", "pay when you go"],
+    h: "Він поповнює рахунок і платить лише за те, що використав.",
+    e: "*Pay as you go* означає тариф без контракту: платите за фактичне користування. Протилежне: *a monthly contract*." },
+  { id: "p7", type: "choice", s: "“What's your _?” “It's an old rock song. Everyone looks round when somebody calls me.”",
+    o: ["ringtone", "voicemail", "network", "helpline"],
+    h: "Йдеться про мелодію, яка грає під час дзвінка.",
+    e: "*Ringtone* означає «мелодія дзвінка». *Voicemail*: голосова пошта, *network*: мобільний оператор, *helpline*: гаряча лінія." },
+  { id: "p8", type: "choice", s: "“One moment, please,” said the woman at the bank, and then I listened to music for ten minutes. What did she do?",
+    o: ["She put me on hold.", "She hung up on me.", "She left me a message.", "She called me back."],
+    h: "Дзвінок не завершився. Клієнт просто чекав на лінії.",
+    e: "*Put somebody on hold* означає «попросити зачекати на лінії». Музика підказує, що з'єднання не розірвали, тому *hung up* не підходить." },
+  { task: "Complete the sentences.", ua: "Впишіть слово. Якщо воно є в дужках, поставте його в правильну форму." },
+  { id: "p9", type: "gap", s: "We had an argument, and he just {0} up on me without saying goodbye. (hang)", a: [["hung"]],
+    h: "Потрібен Past Simple. Дієслово *hang* неправильне.",
+    e: "*Hang – hung – hung*. *Hang up on somebody* означає «кинути слухавку посеред розмови». Форма ~hanged~ вживається тільки в іншому значенні: про страту." },
+  { id: "p10", type: "gap", s: "If I don't answer, please leave a message on my v{0}.", a: [["oicemail", "voicemail", "voice mail", "oice mail"]], show: "voicemail",
+    h: "Голосова пошта. Складне слово: «голос» і «пошта».",
+    e: "*Leave a message on somebody's voicemail* означає «залишити повідомлення на голосовій пошті». Слово *voicemail* пишеться разом." },
+  { id: "p11", type: "gap", s: "I wanted to show her one photo, but she {0} through the whole album! (swipe)", a: [["swiped"]],
+    h: "Потрібен Past Simple. Це правильне дієслово.",
+    e: "*Swipe – swiped*. *Swipe through photos* означає «гортати фото пальцем по екрану»." },
+]},
+{ id: "rules", name: "Obligation and prohibition", sub: "Граматика: have to, must, should, ought to", items: [
+  { task: "Choose the sentence with the same meaning.", ua: "Виберіть речення з тим самим значенням." },
+  { id: "g1", type: "choice", s: "You don't have to bring your laptop.",
+    o: ["It isn't necessary, but you can bring it.", "It isn't allowed.", "It's a bad idea.", "It's necessary to bring it."],
+    h: "Чи порушите ви правило, якщо все-таки візьмете ноутбук?",
+    e: "*Don't have to* означає «не обов'язково»: можна взяти, можна не брати. Заборону передає *mustn't*." },
+  { id: "g2", type: "choice", s: "You mustn't park here.",
+    o: ["You aren't allowed to park here.", "You don't have to park here.", "You shouldn't park here, but it's allowed.", "You needn't park here."],
+    h: "*Mustn't* говорить про заборону, а не про відсутність потреби.",
+    e: "*Mustn't* = *can't* = *not allowed to*: робити це заборонено. *Don't have to* і *needn't* означають лише «не обов'язково»." },
+  { task: "Choose the correct option.", ua: "Виберіть правильний варіант. Іноді підходять обидва." },
+  { id: "g3", type: "choice", fix: 1, ok: 1, s: "Visitors _ smoke anywhere in the hospital. It's against the law.",
+    o: ["don't have to", "mustn't", BOTH],
+    h: "Зверніть увагу на *against the law*.",
+    e: "Закон це забороняє, тому *mustn't*. З *don't have to* вийшло б «курити не обов'язково», тобто нібито можна." },
+  { id: "g4", type: "choice", fix: 1, ok: 0, s: "You _ buy a ticket for your son. Children under six travel free.",
+    o: ["don't have to", "mustn't", BOTH],
+    h: "Купити квиток заборонено чи просто немає потреби?",
+    e: "Проїзд безкоштовний, тож квиток не потрібен: *don't have to*. *Mustn't* означало б, що купувати його заборонено." },
+  { id: "g5", type: "choice", fix: 1, ok: 2, s: "I think you _ apologize to her. You were quite rude.",
+    o: ["should", "ought to", BOTH],
+    h: "Це порада. Згадайте, чим можна замінити *should*.",
+    e: "Для поради підходить і *should*, і *ought to*. Різниця у формі: *should apologize*, але *ought **to** apologize*." },
+  { id: "g6", type: "choice", fix: 1, ok: 2, s: "You _ try the cheesecake here. It's fantastic!",
+    o: ["have to", "must", BOTH],
+    h: "Це не правило, а дуже сильна рекомендація.",
+    e: "Для емоційної рекомендації підходять обидва: *You must try it!* і *You have to try it!*" },
+  { id: "g7", type: "choice", fix: 1, ok: 1, s: "When my father was a student, he _ wear a tie to every exam.",
+    o: ["must", "had to", BOTH],
+    h: "Коли це відбувалося? Чи є в *must* форма минулого часу?",
+    e: "Обов'язок у минулому передає *had to*. *Must* у цьому значенні вживається тільки про теперішнє та майбутнє." },
+  { id: "g8", type: "choice", fix: 1, ok: 0, s: "You _ leave your phone on the café table like that. Somebody might take it.",
+    o: ["shouldn't", "don't have to", BOTH],
+    h: "Вас застерігають, бо це погана ідея.",
+    e: "Це порада, тому *shouldn't*. *Don't have to* означало б «не обов'язково залишати», і застереження зникло б." },
+  { task: "Complete with the correct form of the verb in brackets.", ua: "Впишіть правильну форму слів у дужках." },
+  { id: "g9", type: "gap", big: 1, s: "{0} work last weekend? (you / have to)", a: [["Did you have to"]],
+    h: "Питання про минулий вікенд. Потрібне допоміжне дієслово.",
+    e: "*Have to* поводиться як звичайне дієслово, тож питання в Past Simple будуємо з *did*: *Did you **have** to…?* Після *did* форма *had* не потрібна." },
+  { id: "g10", type: "gap", big: 1, s: "Your passport is almost ten years old. Next year you {0} get a new one. (have to, future with will)", a: [["will have to", "'ll have to", "you will have to", "you'll have to"]],
+    h: "Поставте *will* перед *have to*.",
+    e: "У *must* немає форми з *will*, тому обов'язок у майбутньому передає *will have to*. Скорочено: *you'll have to*." },
+  { id: "g11", type: "gap", big: 1, s: "I don't mind {0} wait, but please tell me how long. (have to)", a: [["having to"]],
+    h: "Яка форма дієслова йде після *don't mind*?",
+    e: "Після *mind*, *love*, *hate* ставимо форму на *-ing*: *I don't mind **having to** wait*." },
+  { id: "g12", type: "gap", big: 1, s: "{0} sign this form now, or can I do it later? (I / have to)", a: [["Do I have to"]],
+    h: "Це питання в Present Simple.",
+    e: "Питання з *have to* будуємо з *do*: *Do I have to…?* Варіант ~Have I to~ тут не вживається." },
+  { id: "g13", type: "gap", big: 1, s: "The shop delivered everything, so I {0} carry any heavy bags. (not have to)", a: [["didn't have to", "did not have to"]],
+    h: "Магазин уже все доставив, отже йдеться про минуле.",
+    e: "Не було потреби щось робити: *didn't have to*. Форма ~hadn't to~ неправильна, бо заперечення будуємо з *did*." },
+  { id: "g14", type: "gap", big: 1, s: "{0} cancel a holiday at the last minute? (you / ever / have to)", a: [["Have you ever had to", "Did you ever have to"]],
+    h: "Питання про життєвий досвід. Який час любить слово *ever*?",
+    e: "Про досвід питаємо в Present Perfect: *Have you ever* + третя форма. Третя форма *have to*: *had to*." },
+  { id: "g15", type: "gap", s: "I don't think you {0} send that message. Wait until you feel calmer. (should)", a: [["should"]],
+    h: "Заперечення в цьому реченні вже є. Де саме?",
+    e: "В англійській заперечення ставимо в першу частину: *I **don't think** you should…* Українською навпаки: «Думаю, тобі не слід…»." },
+]},
+{ id: "silent", name: "Silent consonants", sub: "Вимова: приголосні, які пишемо, але не вимовляємо", items: [
+  { task: "Cross out the silent consonants.", ua: "Натисніть на приголосні, які не вимовляються. У слові може бути одна або дві." },
+  { id: "s1", type: "letters", words: [["doubt", [3], "daʊt"], ["island", [1], "ˈaɪlənd"], ["foreign", [5], "ˈfɒrən"], ["calm", [2], "kɑːm"]],
+    h: "Прослухайте слова: поруч із ними з'явилися кнопки. У кожному слові тут одна німа приголосна.",
+    e: "Літера *b* не вимовляється перед *t* у *doubt* і *debt*. В *island* мовчить *s*. У *foreign* і *design* мовчить *g* перед *n*. У *calm*, *half*, *walk* мовчить *l*." },
+  { id: "s2", type: "letters", words: [["mustn't", [3], "ˈmʌsnt"], ["ought", [2, 3], "ɔːt"], ["rhythm", [1], "ˈrɪðəm"], ["whole", [0], "həʊl"]],
+    h: "В одному слові німих приголосних дві, в інших по одній. Прослухайте слова.",
+    e: "У *mustn't* мовчить перша *t*. В *ought*, *thought*, *night* мовчить *gh*. У *rhythm* мовчить перша *h*, а *th* звучить. У *whole* і *who* мовчить *w*." },
+  { id: "s3", type: "letters", words: [["honest", [0], "ˈɒnɪst"], ["castle", [3], "ˈkɑːsl"], ["climb", [4], "klaɪm"], ["receipt", [5], "rɪˈsiːt"]],
+    h: "Трьох слів у підручнику не було, але правила ті самі: згадайте *hour*, *listen* і *doubt*. У кожному слові одна німа приголосна.",
+    e: "*Honest* як *hour*: мовчить *h*. *Castle* як *listen*: мовчить *t* після *s*. У *climb*, *thumb*, *comb* мовчить кінцева *b*. У *receipt* мовчить *p*." },
+  { task: "Choose the correct option.", ua: "Виберіть правильний варіант." },
+  { id: "s4", type: "choice", s: "Which word has no silent consonants?",
+    o: ["travel", "talk", "design", "hour"],
+    h: "Промовте кожне слово вголос і порахуйте приголосні, які чуєте.",
+    e: "У *travel* звучать усі приголосні. У *talk* мовчить *l*, у *design* мовчить *g*, у *hour* мовчить *h*." },
+  { id: "s5", type: "choice", s: "Which word rhymes with “half”?",
+    o: ["laugh", "self", "wolf", "golf"],
+    h: "Літера *l* у *half* не вимовляється. На який звук закінчується слово?",
+    e: "*Half* /hɑːf/ і *laugh* /lɑːf/ римуються. У *self*, *wolf* і *golf* літера *l* звучить." },
+  { id: "s6", type: "choice", s: "Which word sounds exactly the same as “whole”?",
+    o: ["hole", "wall", "while", "howl"],
+    h: "Приберіть німу *w* і прочитайте те, що залишилося.",
+    e: "*Whole* і *hole* вимовляються однаково: /həʊl/. Розрізняємо їх лише за написанням і змістом." },
+  { id: "s7", type: "choice", s: "Which word rhymes with “should”?",
+    o: ["good", "cold", "shout", "road"],
+    h: "Літера *l* не вимовляється. Те саме в *could* і *would*.",
+    e: "*Should* /ʃʊd/ римується з *good* /ɡʊd/. Так само *could* і *would*." },
+  { task: "Complete with a or an.", ua: "Впишіть a або an. Зважайте на вимову, а не на написання." },
+  { id: "s8", type: "gap", sm: 1, s: "It took {0} hour to find {1} hotel, but {2} honest taxi driver helped us.", a: [["an"], ["a"], ["an"]],
+    h: "У двох із цих слів літера *h* не звучить.",
+    e: "Артикль залежить від першого звука. У словах *hour* і *honest* літера *h* мовчить, тож вони починаються з голосного звука: *an hour*, *an honest driver*. У слові *hotel* вона звучить, тому *a hotel*." },
+]},
+{ id: "manners", name: "Good and bad manners", sub: "Читання та лексика про поведінку", read: `
+  <h2>The box on the table</h2>
+  <p>When my cousin Marta opened her restaurant, she did something unusual. In the middle of every table there is a small wooden box with a note: “You don't have to use the box, but guests who leave their phones in it get a free dessert.”</p>
+  <p>At first, some people were annoyed. One man said it was silly to treat adults like schoolchildren. A doctor explained that she had to keep her phone with her, because the hospital might need her. Marta didn't argue. “It's your choice,” she told them. “But I think it's rude to read messages while somebody is talking to you.”</p>
+  <p>There is only one strict rule: you mustn't take photos of other guests without their permission. Last month a customer filmed a couple at the next table. Marta politely asked him to delete the video, and he did.</p>
+  <p>Now about half of the guests use the box. The biggest surprise is that they stay longer and leave bigger tips.</p>`,
+  items: [
+  { task: "Read the text and choose the correct answer.", ua: "Прочитайте текст вище та виберіть відповідь." },
+  { id: "m1", type: "choice", s: "What is true about the box?",
+    o: ["Guests can choose whether to use it.", "Guests must put their phones in it.", "Guests pay extra if they don't use it.", "Only guests with children can use it."],
+    h: "Перечитайте записку на столі. Там є *don't have to*.",
+    e: "У записці сказано *You don't have to use the box*, а Марта додає *It's your choice*. Отже, це не обов'язок. За користування скринькою дають десерт, а за відмову не карають." },
+  { id: "m2", type: "choice", s: "Why did the doctor keep her phone?",
+    o: ["Her work might need to contact her.", "She wanted to film her dinner.", "She thought the idea was silly.", "She didn't want a dessert."],
+    h: "Знайдіть у тексті речення з *had to*.",
+    e: "*She had to keep her phone with her, because the hospital might need her.* Дурницею ідею назвав інший гість." },
+  { id: "m3", type: "choice", s: "What are guests not allowed to do?",
+    o: ["photograph other people without asking", "use their phones during the meal", "stay for a long time", "take photos of their food"],
+    h: "Шукайте *strict rule* і *mustn't*.",
+    e: "Єдине суворе правило: *you mustn't take photos of other guests without their permission*. Користуватися телефоном Марта не забороняє, хоча й вважає це неввічливим." },
+  { id: "m4", type: "choice", fix: 1, ok: 1, s: "“Most of the guests use the box now.”",
+    o: ["True", "False", "The text doesn't say"],
+    h: "*Most* означає «більшість». Яке слово є в останньому абзаці?",
+    e: "У тексті сказано *about half of the guests*, тобто приблизно половина. Це не більшість." },
+  { task: "Match the words with their meanings.", ua: "Виберіть значення для кожного слова." },
+  { id: "m5", type: "match", pairs: [
+      ["appropriate", "right for a particular situation"],
+      ["inconsiderate", "not thinking about other people"],
+      ["etiquette", "rules of polite behaviour"],
+      ["decline", "politely say no"],
+      ["host", "a person who invites guests"]],
+    h: "Префікс *in-* дає протилежне значення: *considerate* означає «уважний до інших».",
+    e: "*Inconsiderate* людина не думає про інших. *Selfish* близьке за змістом: думає тільки про себе. *Decline* ввічливіше за *refuse*: *decline an offer, an invitation*." },
+  { task: "Choose or write the correct word.", ua: "Виберіть або впишіть правильне слово." },
+  { id: "m6", type: "choice", s: "On a short flight, it can be selfish to _ your seat, because the person behind you has less space.",
+    o: ["recline", "decline", "offer", "give up"],
+    h: "Йдеться про спинку крісла. Два слова дуже схожі, різниться лише початок.",
+    e: "*Recline a seat* означає «відкинути спинку крісла». *Decline* означає «відмовитися», а *give up your seat*: «поступитися місцем»." },
+  { id: "m7", type: "gap", s: "A young man gave {0} his seat to an elderly passenger.", a: [["up"]], sm: 1,
+    h: "Фразове дієслово: «поступитися місцем». Та сама частка, що й у *hang …*",
+    e: "*Give up your seat to somebody* означає «поступитися комусь місцем». *Give up* також означає «кинути, перестати щось робити»: *give up smoking*." },
+  { id: "m8", type: "choice", s: "I think it's bad manners _ with your mouth full.",
+    o: ["to speak", "speak", "for speak", "that speak"],
+    h: "Згадайте конструкцію *it's rude / selfish / bad manners …*",
+    e: "Після *it's* + прикметник або *bad manners* ставимо *to* + дієслово: *It's rude **to** interrupt*, *It's bad manners **to** speak…*" },
+  { id: "m9", type: "choice", s: "It really annoys me _ people watch videos on the bus without headphones.",
+    o: ["when", "what", "for", "to"],
+    h: "Далі йде ціле речення: *people watch videos*.",
+    e: "*It annoys me **when** people…*, *I hate it **when**…*, *I don't mind it **when**…*: так кажемо про ставлення до чужих звичок." },
+]},
+{ id: "mix", name: "Mixed review", sub: "Виправлення помилок і перефразування", items: [
+  { task: "Correct the underlined mistake.", ua: "Впишіть правильний варіант замість підкресленого." },
+  { id: "x1", type: "gap", big: 1, s: "You <u>mustn't to use</u> your phone during the exam. | {0}", a: [["mustn't use", "must not use", "can't use", "cannot use", "can not use", "aren't allowed to use", "are not allowed to use", "'re not allowed to use"]],
+    h: "*Must* є модальним дієсловом. Що йде одразу після нього?",
+    e: "Після *must* і *mustn't* дієслово стоїть без *to*: *mustn't use*. А от *have to* й *ought to* завжди мають *to*." },
+  { id: "x2", type: "gap", big: 1, s: "<u>Does he has to</u> pay for the call? | {0}", a: [["Does he have to"]],
+    h: "Закінчення третьої особи вже є в *does*.",
+    e: "Після *does* дієслово стоїть у початковій формі: *Does he **have** to…?*" },
+  { id: "x3", type: "gap", big: 1, s: "My phone <u>went out</u> in the middle of the wedding, and everybody looked at me. | {0}", a: [["went off", "rang"]],
+    h: "Телефон задзвонив. Дієслово правильне, частка ні.",
+    e: "*Go off* означає «раптом задзвонити». *Go out* про світло або вогонь означає «згаснути», а про людину: «вийти»." },
+  { id: "x4", type: "gap", big: 1, s: "Yesterday I <u>must stay</u> at work until nine. | {0}", a: [["had to stay"]],
+    h: "Зверніть увагу на *yesterday*.",
+    e: "*Must* не має форми минулого часу. Обов'язок у минулому: *had to* + дієслово." },
+  { task: "Complete the second sentence so that it means the same.", ua: "Закінчіть друге речення так, щоб зміст не змінився. Використайте слово в дужках, за потреби змініть його форму." },
+  { id: "x5", type: "gap", big: 1, s: "It isn't necessary to call me back. | You {0} call me back. (HAVE)", a: [["don't have to", "do not have to"]],
+    h: "*Isn't necessary* означає «не обов'язково».",
+    e: "*It isn't necessary* = *you don't have to*. *Mustn't* змінило б зміст на заборону." },
+  { id: "x6", type: "gap", big: 1, s: "Eating isn't allowed in the library. | You {0} in the library. (MUST)", a: [["mustn't eat", "must not eat"]],
+    h: "Потрібні заперечення та дієслово замість *eating*.",
+    e: "*Isn't allowed* = *mustn't*. Після нього дієслово без *to*: *mustn't eat*." },
+  { id: "x7", type: "gap", big: 1, s: "It's a bad idea to text while you're walking. | You {0} while you're walking. (SHOULD)", a: [["shouldn't text", "should not text"]],
+    h: "*A bad idea* означає пораду чогось не робити.",
+    e: "*It's a bad idea to…* = *you shouldn't…* Дієслово *text* означає «писати повідомлення»." },
+  { id: "x8", type: "gap", big: 1, s: "My advice is to apologize. | You {0}. (OUGHT)", a: [["ought to apologize", "ought to apologise"]],
+    h: "Чим *ought* відрізняється за формою від *should*?",
+    e: "Порада: *ought **to** apologize* = *should apologize*. Після *ought* потрібне *to*. Написання *apologise* теж правильне." },
+  { id: "x9", type: "gap", big: 1, s: "The receptionist asked me to wait on the line. | The receptionist {0}. (HOLD)", a: [["put me on hold", "kept me on hold", "placed me on hold"]],
+    h: "Вираз із дієсловом *put*. Не забудьте, кого саме попросили зачекати.",
+    e: "*Put somebody on hold*: додаток стоїть усередині виразу, *put **me** on hold*. Минулий час від *put* теж *put*." },
+  { id: "x10", type: "gap", big: 1, s: "She ended the call while I was still talking. | She {0} me while I was still talking. (UP)", a: [["hung up on"]],
+    h: "Тут три слова: дієслово в минулому часі, *up* і ще один прийменник.",
+    e: "*Hang up on somebody* означає «кинути слухавку, не дослухавши». Без *on* додаток *me* поставити не можна." },
+]},
+];
+
+/* ============================================================ ЛОГІКА */
+const KEY = "unit-4a-phones-manners-v1";
+const $ = (s, r = document) => r.querySelector(s);
+const app = $("#app");
+const Q = {}, SEC = {};
+/* Друкарські апострофи в усіх текстах */
+const apo = t => typeof t === "string" ? t.replace(/(\S)'(?=\S)/g, "$1’") : Array.isArray(t) ? t.map(apo) : t;
+SECTIONS.forEach(s => { if (s.read) s.read = apo(s.read); s.items.forEach(q => ["s", "o", "h", "e", "pairs"].forEach(k => { if (q[k]) q[k] = apo(q[k]); })); });
+SECTIONS.forEach(sec => {
+  SEC[sec.id] = sec; sec.qs = sec.items.filter(i => i.id);
+  sec.qs.forEach((q, i) => { q.n = i + 1; q.sec = sec; Q[q.id] = q; });
+});
+const ALL = Object.values(Q), TOTAL = ALL.length;
+
+let state = load();
+function load() {
+  try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && typeof d.q === "object" && d.q) return d; } catch (e) {}
+  return { q: {} };
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { $("#warn").hidden = false; }
+}
+const st = id => state.q[id] || (state.q[id] = { t: 0, st: "" });
+const peek = id => state.q[id] || { t: 0, st: "" };
+const isDone = id => ["ok", "shown"].includes(peek(id).st);
+const kind = id => { const s = peek(id); return s.st === "ok" ? (s.t ? "fixed" : "first") : s.st === "shown" ? "shown" : "open"; };
+const doneIn = sec => sec.qs.filter(q => isDone(q.id)).length;
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const md = s => s
+  .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+  .replace(/\*((?:[^*])+)\*/g, '<span class="en" lang="en">$1</span>')
+  .replace(/~([^~]+)~/g, '<s class="en" lang="en">$1</s>');
+const plain = q => q.type === "match" ? q.pairs.map(p => p[0]).join(", ")
+  : q.type === "letters" ? q.words.map(w => w[0]).join(", ")
+  : q.s.split(" | ")[0].replace(/<\/?u>/g, "").replace(/\{\d\}|(?<=\s)_(?=[\s.,?])/g, "…").replace("….", "…");
+
+/* Стабільне перемішування: порядок однаковий після кожного оновлення */
+function shuffled(n, seed) {
+  let h = 2166136261; for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  const a = [...Array(n).keys()];
+  for (let i = n - 1; i > 0; i--) {
+    h = Math.imul(h ^ (h >>> 15), 2246822519) + i | 0; h ^= h >>> 13;
+    const j = (h >>> 0) % (i + 1); [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+const norm = s => String(s || "").toLowerCase().replace(/[’‘ʼ`´′]/g, "'").replace(/\s+/g, " ").replace(/\s*'\s*/g, "'").replace(/[.,!?;:]+$/, "").trim();
+const right = q => q.fix ? q.ok : 0;
+const canSay = "speechSynthesis" in window;
+function say(w) {
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(w); u.lang = "en-GB"; u.rate = .8;
+  const v = speechSynthesis.getVoices(); u.voice = v.find(x => /^en[-_]GB/i.test(x.lang)) || v.find(x => /^en/i.test(x.lang)) || null;
+  speechSynthesis.speak(u);
+}
+
+/* ---------- Питання ---------- */
+function body(q, s) {
+  const done = isDone(q.id), r = s.r || [];
+  if (q.type === "choice") {
+    const order = q.fix ? q.o.map((_, i) => i) : shuffled(q.o.length, q.id);
+    return `<fieldset><legend class="stem" lang="en">${q.s.replace(/(^|\s)_(?=[\s.,?])/g, '$1<span class="blank"></span><span class="vh">blank</span>')}</legend><div class="opts">` +
+      order.map(i => {
+        const no = (s.x || []).includes(i), yes = done && i === right(q);
+        return `<label class="opt${no ? " no" : ""}${yes ? " yes" : ""}" lang="en"><input type="radio" name="${q.id}" value="${i}"${s.a === i && !no || yes ? " checked" : ""}${done || no ? " disabled" : ""}><span>${esc(q.o[i])}</span></label>`;
+      }).join("") + "</div></fieldset>";
+  }
+  if (q.type === "gap") {
+    const field = (_, i) => {
+      i = +i; const val = s.st === "shown" ? q.a[i][0] : (s.a || [])[i] || "";
+      const c = done || r[i] === true ? " yes" : r[i] === false ? " no" : "";
+      return `<input class="gap${q.big ? " l" : q.sm ? " s" : ""}${c}" data-i="${i}" value="${esc(val)}" aria-label="Відповідь${q.a.length > 1 ? " " + (i + 1) : ""}" lang="en" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"${c === " no" ? ' aria-invalid="true"' : ""}${c === " yes" ? " readonly" : ""}>`;
+    };
+    const p = q.s.split(" | ").map(t => t.replace(/\(([^)]+)\)/, '<span class="key">($1)</span>').replace(/\{(\d)\}([.,?!]?)/g, (m, i, z) => `<span style="white-space:nowrap">${field(m, i)}${z}</span>`));
+    return `<div class="stem" lang="en">${p.length > 1 ? `<span class="${/<u>/.test(p[0]) ? "" : "from"}" style="display:block">${p[0]}</span>${p[1]}` : p[0]}</div>`;
+  }
+  if (q.type === "match") {
+    const order = shuffled(q.pairs.length, q.id);
+    return `<div class="rows" style="margin-top:0">` + q.pairs.map((p, i) => {
+      const val = s.st === "shown" ? i : (s.a || [])[i], lock = done || r[i] === true;
+      return `<div class="row"><label for="${q.id}_${i}" lang="en">${p[0]}</label><select id="${q.id}_${i}" data-i="${i}" lang="en" class="${lock ? "yes" : r[i] === false ? "no" : ""}"${r[i] === false && !done ? ' aria-invalid="true"' : ""}${lock ? " disabled" : ""}><option value="">Виберіть значення</option>` +
+        order.map(j => `<option value="${j}"${val === j ? " selected" : ""}>${q.pairs[j][1]}</option>`).join("") + "</select></div>";
+    }).join("") + "</div>";
+  }
+  return `<div class="words" style="margin-top:0">` + q.words.map((w, i) => {
+    const lock = done || r[i] === true, sel = s.st === "shown" ? w[1] : (s.a || [])[i] || [];
+    const c = lock ? "yes" : r[i] === false ? "no" : "";
+    return `<div class="word ${c}" role="group" aria-label="${esc(w[0])}"><span class="ltrs" lang="en">` + [...w[0]].map((l, k) => l === "'"
+      ? `<span class="ltr narrow" style="line-height:3.1rem">’</span>`
+      : `<button type="button" class="ltr" data-w="${i}" data-k="${k}" aria-pressed="${sel.includes(k)}"${lock ? " disabled" : ""}>${l}</button>`).join("") +
+      `</span>${s.t || done ? `<span class="aft">${c ? `<span class="tag">${done ? "/" + w[2] + "/" : c === "yes" ? "правильно" : "ще не так"}</span>` : ""}${canSay ? `<button type="button" class="say" data-say="${esc(w[0])}">Послухати<span class="vh"> ${esc(w[0])}</span></button>` : ""}</span>` : ""}</div>`;
+  }).join("") + "</div>";
+}
+function answerText(q) {
+  if (q.type === "choice") return `Правильна відповідь: <strong class="en" lang="en">${esc(q.o[right(q)])}</strong>`;
+  if (q.type === "gap") return `Правильна відповідь: <strong class="en" lang="en">${esc(apo(q.show || q.a.map(x => x[0]).join(", ")))}</strong>`;
+  return "Правильні відповіді показано вище.";
+}
+function message(q, s) {
+  if (s.st === "ok") return ["good", s.t ? "Правильно, ви виправили помилку самостійно." : "Правильно!"];
+  if (s.st === "shown") return ["note", answerText(q)];
+  if (s.m === "empty") return ["note", q.type === "choice" ? "Спочатку виберіть варіант." : q.type === "letters" ? "Спочатку викресліть хоча б одну літеру в кожному слові." : q.type === "match" ? "Спочатку виберіть значення для кожного рядка." : "Спочатку впишіть відповідь."];
+  if (s.m === "cyr") return ["note", "У відповіді є українські літери. Перевірте розкладку клавіатури."];
+  if (s.m === "apo") return ["note", "Майже правильно. Перевірте апостроф."];
+  if (s.st === "bad") {
+    const r = s.r || [];
+    if (r.length > 1) return ["err", `Правильно ${r.filter(x => x === true).length} з ${r.length}. Виправте позначені червоним.`];
+    return ["err", "Поки що неправильно. Спробуйте ще раз."];
+  }
+  return null;
+}
+function inner(q) {
+  const s = peek(q.id), done = isDone(q.id), m = message(q, s), D = `data-q="${q.id}"`;
+  let h = `<span class="n">${q.n}<span class="vh">${s.st === "ok" ? ", правильно" : s.st === "shown" ? ", відповідь показано" : s.st === "bad" ? ", є помилка" : ""}</span></span><div class="c">${body(q, s)}`;
+  if (m) h += `<p class="msg ${m[0]}" tabindex="-1">${m[1]}</p>`;
+  if (s.h && !done) h += `<div class="bub"><strong>Підказка.</strong> ${md(q.h)}</div>`;
+  if (s.st === "shown" || s.st === "ok" && s.e) h += `<div class="bub">${md(q.e)}</div>`;
+  let b = "";
+  if (!done) {
+    b += `<button class="btn main" ${D} data-do="check">Перевірити</button>`;
+    if (s.t) {
+      if (!s.h) b += `<button class="btn text" ${D} data-do="hint">Підказка</button>`;
+      b += `<button class="btn text" ${D} data-do="show">Відповідь і пояснення</button>`;
+    }
+  } else if (s.st === "ok") b += `<button class="btn text" ${D} data-do="why" aria-expanded="${!!s.e}">${s.e ? "Сховати пояснення" : "Чому так?"}</button>`;
+  return h + (b ? `<div class="act">${b}</div>` : "") + "</div>";
+}
+function paint(q, focus) {
+  const el = document.getElementById("q-" + q.id); if (!el) return;
+  el.className = "q " + peek(q.id).st; el.innerHTML = inner(q);
+  if (focus) { const f = $(focus, el); if (f) f.focus({ preventScroll: true }); }
+  progress(); save();
+}
+
+function check(q) {
+  const s = st(q.id); if (isDone(q.id)) return;
+  s.m = "";
+  const fail = () => { s.t++; s.st = "bad"; };
+  if (q.type === "choice") {
+    if (s.a == null) { s.m = "empty"; }
+    else if (s.a === right(q)) s.st = "ok";
+    else { (s.x = s.x || []).push(s.a); s.a = null; fail(); }
+  } else {
+    const n = (q.a || q.pairs || q.words).length, a = s.a || [];
+    const has = i => q.type === "gap" ? norm(a[i]) !== "" : q.type === "match" ? a[i] != null && a[i] !== "" : (a[i] || []).length > 0;
+    const good = i => q.type === "gap" ? q.a[i].some(v => norm(v) === norm(a[i])) : q.type === "match" ? a[i] === i
+      : [...a[i]].sort().join() === q.words[i][1].join();
+    const ix = [...Array(n).keys()];
+    if (!ix.every(has)) s.m = "empty";
+    else if (q.type === "gap" && a.some(v => /[а-яіїєґ]/i.test(v))) s.m = "cyr";
+    else {
+      const res = ix.map(good), bare = v => norm(v).replace(/'/g, "");
+      if (res.every(Boolean)) { s.st = "ok"; s.r = res; }
+      else if (q.type === "gap" && ix.every(i => res[i] || q.a[i].some(v => bare(v) === bare(a[i])))) s.m = "apo";
+      else { s.r = res; fail(); }
+    }
+  }
+  paint(q, ".msg");
+}
+
+/* ---------- Сторінки ---------- */
+const barHTML = () => `<div class="bar"><div class="wrap"><button data-go="">Усі розділи</button><span id="cnt"></span></div><div class="track" aria-hidden="true">${SECTIONS.map(s => `<i style="flex:${s.qs.length}"><b data-bar="${s.id}"></b></i>`).join("")}</div></div>`;
+function progress() {
+  const c = $("#cnt"); if (!c) return;
+  c.textContent = `Виконано ${ALL.filter(q => isDone(q.id)).length} з ${TOTAL}`;
+  document.querySelectorAll("[data-bar]").forEach(b => { const s = SEC[b.dataset.bar]; b.style.width = 100 * doneIn(s) / s.qs.length + "%"; });
+}
+function home() {
+  const done = ALL.filter(q => isDone(q.id)).length, any = Object.values(state.q).some(s => s.t || s.st || s.a);
+  return `<header class="hero"><div class="wrap">
+    <div class="chat" lang="en"><p class="in">Can I take this call?</p><p class="out">You can, <br>but you shouldn’t.</p></div>
+    <h1 tabindex="-1">Phones and manners: тест до Unit 4A</h1>
+    <p class="lead">Відповідайте й одразу перевіряйте себе. Якщо помилитеся, спробуйте виправити самостійно. Підказка, відповідь і пояснення відкриються, коли ви на них натиснете.</p>
+    <button class="btn main" data-do="start">${done === TOTAL ? "Переглянути підсумок" : any ? "Продовжити" : "Почати тест"}</button>
+  </div></header>
+  <main><ul class="toc">${SECTIONS.map(s => { const d = doneIn(s), n = s.qs.length; return `<li><div class="wrap"><button data-go="${s.id}"><span class="name" lang="en">${s.name}</span><span class="sub">${s.sub}</span><span class="num${d === n ? " full" : ""}">${d === n ? "Готово" : `${d} з ${n}`}</span></button></div></li>`; }).join("")}
+  ${any ? `<li><div class="wrap"><button data-go="result"><span class="name" style="font-family:var(--ui)">Підсумок</span><span class="sub">Що вийшло одразу, а що варто повторити</span></button></div></li>` : ""}</ul>
+  <div class="foot"><div class="wrap"><p>Відповіді зберігаються в цьому браузері. Можна закрити сторінку й повернутися пізніше.</p>${any ? '<button class="btn text" data-do="reset">Почати спочатку</button>' : ""}</div></div></main>`;
+}
+function section(sec) {
+  const i = SECTIONS.indexOf(sec), next = SECTIONS[i + 1];
+  return barHTML() + `<main><div class="wrap head"><h1 tabindex="-1" lang="en">${sec.name}</h1><p>${sec.sub}</p></div>
+  <div class="sheet"><div class="wrap">${sec.read ? `<article class="read" lang="en">${sec.read}</article>` : ""}${sec.items.map(q => q.task
+    ? `<div class="task"><h2 lang="en">${q.task}</h2><p>${q.ua}</p></div>`
+    : `<div class="q ${peek(q.id).st}" id="q-${q.id}">${inner(q)}</div>`).join("")}</div></div>
+  <div class="wrap end"><button class="btn main" data-go="${next ? next.id : "result"}">${next ? `Далі: <span class="en" lang="en">${next.name}</span>` : "Переглянути підсумок"}</button><button class="btn text" data-do="redo" data-sec="${sec.id}">Пройти розділ ще раз</button></div></main>`;
+}
+function result() {
+  const g = { first: [], fixed: [], shown: [], open: [] }; ALL.forEach(q => g[kind(q.id)].push(q));
+  const rows = [["first", "c1", "Правильно з першої спроби"], ["fixed", "c2", "Виправлено самостійно"], ["shown", "c3", "Відкрито відповідь"], ["open", "c4", "Ще не виконано"]];
+  const rep = [...g.shown, ...g.fixed];
+  return barHTML() + `<main><div class="wrap head"><h1 tabindex="-1" style="font-family:var(--ui)">Підсумок</h1><p>${g.open.length === TOTAL ? "Тут з’являться результати, щойно ви виконаєте перше завдання." : g.open.length ? "Тест ще не завершено. Ось що є на цей момент." : g.shown.length + g.fixed.length === 0 ? "Усі завдання виконано з першої спроби." : "Тест завершено. Перегляньте завдання, які варто повторити."}</p></div>
+  <div class="sheet"><div class="wrap"><div class="score"><div class="split" aria-hidden="true">${rows.slice(0, 3).map(([k, c]) => g[k].length ? `<i class="${c}" style="width:${100 * g[k].length / TOTAL}%"></i>` : "").join("")}</div>
+  <ul class="leg">${rows.map(([k, c, t]) => `<li><i class="${c}"></i><span>${t}</span><b>${g[k].length}</b></li>`).join("")}</ul></div>
+  <div class="block"><h2>З першої спроби за розділами</h2><ul class="tbl">${SECTIONS.map(s => `<li><span class="en" lang="en">${s.name}</span><b>${s.qs.filter(q => kind(q.id) === "first").length} з ${s.qs.length}</b></li>`).join("")}</ul></div>
+  ${rep.length ? `<div class="block"><h2>Варто повторити</h2><ul class="again">${rep.map(q => `<li><button data-jump="${q.id}"><span lang="en">${plain(q)}</span><small>${kind(q.id) === "shown" ? "Відкрито відповідь" : "Виправлено самостійно"}, розділ <span lang="en">${q.sec.name}</span></small></button></li>`).join("")}</ul></div>` : ""}</div></div>
+  <div class="wrap end">${g.open.length ? '<button class="btn main" data-do="start">Продовжити тест</button>' : ""}<button class="btn${g.open.length ? " text" : " main"}" data-do="reset">Почати спочатку</button></div></main>`;
+}
+let jump = null;
+function render(focus) {
+  const v = location.hash.slice(1);
+  app.innerHTML = SEC[v] ? section(SEC[v]) : v === "result" ? result() : home();
+  progress();
+  if (focus) {
+    const el = jump && document.getElementById("q-" + jump); jump = null;
+    if (el) el.scrollIntoView(); else scrollTo(0, 0);
+    const f = $("h1", app); if (f) f.focus({ preventScroll: true });
+  }
+}
+function go(v) {
+  if (location.hash.slice(1) === v) return render(true);
+  if (v) location.hash = v; else { history.pushState(null, "", location.pathname + location.search); render(true); }
+}
+function ask(title, text, yes) {
+  const d = $("#dlg"); $("#dlgT").textContent = title; $("#dlgP").textContent = text;
+  $("#dlgY").onclick = () => { d.close(); yes(); }; $("#dlgN").onclick = () => d.close();
+  d.showModal(); $("#dlgN").focus();
+}
+
+/* ---------- Події ---------- */
+addEventListener("hashchange", () => render(true));
+addEventListener("popstate", () => { if (!location.hash) render(true); });
+addEventListener("storage", e => { if (e.key === KEY || e.key === null) { state = load(); render(); } });
+app.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const d = b.dataset, q = Q[d.q];
+  if (d.go != null) return go(d.go);
+  if (d.jump) { jump = d.jump; return go(Q[jump].sec.id); }
+  if (d.say) return say(d.say);
+  if (d.w != null) {
+    const card = b.closest(".q"), id = card.id.slice(2), s = st(id), w = +d.w, k = +d.k;
+    s.a = s.a || []; const set = new Set(s.a[w] || []); set.has(k) ? set.delete(k) : set.add(k);
+    s.a = Q[id].words.map((_, i) => i === w ? [...set] : s.a[i] || []);
+    b.setAttribute("aria-pressed", set.has(k));
+    if (s.r && s.r[w] === false) { s.r[w] = null; const g = b.closest(".word"); g.classList.remove("no"); const t = $(".tag", g); if (t) t.remove(); }
+    return save();
+  }
+  switch (d.do) {
+    case "check": return check(q);
+    case "hint": st(q.id).h = 1; return paint(q, ".msg");
+    case "show": Object.assign(st(q.id), { st: "shown", m: "" }); return paint(q, ".msg");
+    case "why": st(q.id).e = st(q.id).e ? 0 : 1; return paint(q, "[data-do=why]");
+    case "start": { const n = ALL.find(x => !isDone(x.id)); if (!n) return go("result"); if (n.n > 1) jump = n.id; return go(n.sec.id); }
+    case "reset": return ask("Стерти всі відповіді й почати спочатку?", "Зникнуть усі відповіді, спроби та підсумок. Повернути їх не можна.", () => { state = { q: {} }; save(); go(""); });
+    case "redo": return ask("Пройти розділ ще раз?", "Відповіді в цьому розділі зітруться. Інші розділи не зміняться.", () => { SEC[d.sec].qs.forEach(x => delete state.q[x.id]); save(); render(true); });
+  }
+});
+function edit(e) {
+  const t = e.target, card = t.closest(".q"); if (!card) return;
+  const id = card.id.slice(2), q = Q[id], s = st(id);
+  if (q.type === "choice") s.a = +t.value;
+  else if (q.type === "gap" || q.type === "match") {
+    const i = +t.dataset.i, a = s.a || [];
+    s.a = (q.a || q.pairs).map((_, j) => j !== i ? a[j] ?? "" : q.type === "gap" ? t.value : t.value === "" ? "" : +t.value);
+    if (s.r && s.r[i] === false) { s.r[i] = null; t.classList.remove("no"); t.removeAttribute("aria-invalid"); }
+  }
+  save();
+}
+app.addEventListener("input", edit);
+app.addEventListener("keydown", e => {
+  if (e.key !== "Enter" || !e.target.matches(".gap") || e.isComposing) return;
+  e.preventDefault();
+  const card = e.target.closest(".q"), g = [...card.querySelectorAll(".gap")], n = g[g.indexOf(e.target) + 1];
+  if (n && !n.value) n.focus(); else check(Q[card.id.slice(2)]);
+});
+save(); render();
+</script>
+</body>
+</html>
